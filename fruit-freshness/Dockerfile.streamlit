@@ -1,0 +1,21 @@
+# Alternative image: serves the Streamlit UI instead of the FastAPI backend.
+# Use this for Hugging Face Spaces (Docker SDK) if you want the visual demo.
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libjpeg62-turbo-dev \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt streamlit>=1.32.0
+
+COPY src/ ./src/
+COPY models/ ./models/
+COPY app_streamlit.py .
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "app_streamlit.py", "--server.port=8501", "--server.address=0.0.0.0"]

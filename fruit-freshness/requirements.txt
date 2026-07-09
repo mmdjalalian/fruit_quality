@@ -1,0 +1,13 @@
+torch>=2.2.0
+torchvision>=0.17.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+pillow>=10.2.0
+numpy>=1.26.0
+streamlit>=1.32.0
+requests>=2.31.0
+scikit-learn>=1.4.0
+tqdm>=4.66.0

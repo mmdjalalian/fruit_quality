@@ -1,0 +1,10 @@
+# Lean dependency set for serving the ONNX model via FastAPI.
+# torch/torchvision are NOT needed here -- training uses requirements.txt,
+# but the deployed API only needs onnxruntime for inference. This keeps
+# the Docker image much smaller and startup much faster.
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+onnxruntime>=1.17.0
+pillow>=10.2.0
+numpy>=1.26.0
